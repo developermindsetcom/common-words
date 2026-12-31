@@ -25,10 +25,39 @@ pub enum Language {
     Russian,
     #[cfg(feature = "spanish")]
     Spanish,
+    #[cfg(feature = "arabic")]
+    Arabic,
+    #[cfg(feature = "dutch")]
+    Dutch,
+    #[cfg(feature = "korean")]
+    Korean,
+    #[cfg(feature = "polish")]
+    Polish,
+    #[cfg(feature = "portuguese")]
+    Portuguese,
+    #[cfg(feature = "turkish")]
+    Turkish,
+    #[cfg(feature = "ukrainian")]
+    Ukrainian,
 }
 
 impl Default for Language {
     fn default() -> Self {
+        // The last enabled language wins, so newer languages go first to keep existing defaults.
+        #[cfg(feature = "arabic")]
+        let lang = Self::Arabic;
+        #[cfg(feature = "dutch")]
+        let lang = Self::Dutch;
+        #[cfg(feature = "korean")]
+        let lang = Self::Korean;
+        #[cfg(feature = "polish")]
+        let lang = Self::Polish;
+        #[cfg(feature = "portuguese")]
+        let lang = Self::Portuguese;
+        #[cfg(feature = "turkish")]
+        let lang = Self::Turkish;
+        #[cfg(feature = "ukrainian")]
+        let lang = Self::Ukrainian;
         #[cfg(feature = "chinese")]
         let lang = Self::Chinese;
         #[cfg(feature = "english")]

@@ -93,6 +93,36 @@ pub fn get_array(language: Language, size: NgramSize) -> Vec<Record<'static>> {
         (Language::Spanish, NgramSize::Four) => cwa_4grams_spanish.to_vec(),
         #[cfg(all(feature = "spanish", feature = "five"))]
         (Language::Spanish, NgramSize::Five) => cwa_5grams_spanish.to_vec(),
+
+        // Single words only: other sizes are empty for these languages.
+        #[cfg(all(feature = "arabic", feature = "one"))]
+        (Language::Arabic, NgramSize::One) => cwa_1grams_arabic.to_vec(),
+        #[cfg(all(feature = "arabic", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Arabic, _) => Vec::new(),
+        #[cfg(all(feature = "dutch", feature = "one"))]
+        (Language::Dutch, NgramSize::One) => cwa_1grams_dutch.to_vec(),
+        #[cfg(all(feature = "dutch", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Dutch, _) => Vec::new(),
+        #[cfg(all(feature = "korean", feature = "one"))]
+        (Language::Korean, NgramSize::One) => cwa_1grams_korean.to_vec(),
+        #[cfg(all(feature = "korean", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Korean, _) => Vec::new(),
+        #[cfg(all(feature = "polish", feature = "one"))]
+        (Language::Polish, NgramSize::One) => cwa_1grams_polish.to_vec(),
+        #[cfg(all(feature = "polish", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Polish, _) => Vec::new(),
+        #[cfg(all(feature = "portuguese", feature = "one"))]
+        (Language::Portuguese, NgramSize::One) => cwa_1grams_portuguese.to_vec(),
+        #[cfg(all(feature = "portuguese", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Portuguese, _) => Vec::new(),
+        #[cfg(all(feature = "turkish", feature = "one"))]
+        (Language::Turkish, NgramSize::One) => cwa_1grams_turkish.to_vec(),
+        #[cfg(all(feature = "turkish", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Turkish, _) => Vec::new(),
+        #[cfg(all(feature = "ukrainian", feature = "one"))]
+        (Language::Ukrainian, NgramSize::One) => cwa_1grams_ukrainian.to_vec(),
+        #[cfg(all(feature = "ukrainian", any(feature = "two", feature = "three", feature = "four", feature = "five")))]
+        (Language::Ukrainian, _) => Vec::new(),
     }
 }
 

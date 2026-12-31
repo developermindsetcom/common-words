@@ -46,11 +46,11 @@ fn get_ngram_size(name:String) -> String {
     } else if ngram.starts_with("2") {
         "two"
     } else if ngram.starts_with("3") {
-        "two"
+        "three"
     } else if ngram.starts_with("4") {
-        "two"
+        "four"
     } else if ngram.starts_with("5") {
-        "two"
+        "five"
     } else {
         "one" // default
     };

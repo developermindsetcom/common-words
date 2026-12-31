@@ -13,6 +13,16 @@ Available in the following languages:
 - Russian
 - Spanish
 
+Single words only (ngram size 1; other sizes return an empty list):
+
+- Arabic
+- Dutch
+- Korean
+- Polish
+- Portuguese
+- Turkish
+- Ukrainian
+
 Available ngram sizes:
 
 - 1
@@ -43,10 +53,14 @@ cargo run --example simple --no-default-features -F english -F one --release
 
 Dataset version 20200217 from [Google Books](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html)
 
+Arabic, Dutch, Korean, Polish, Portuguese, Turkish and Ukrainian come from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, based on [OpenSubtitles 2018](https://opus.nlpl.eu/OpenSubtitles-v2018.php). They reflect film and TV dialogue, so their counts are not comparable with the Google Books data. Changes made: non-word tokens removed, leaked Russian text estimated and removed from the Ukrainian words and counts (some may remain), spellings normalized, cut to the top 10,000 words, cumulative share added. See `scripts/fetch_frequency_words.py` in the repository.
+
 ## License
 
-[MIT](./LICENSE)
+Code: [MIT](./LICENSE)
+
+Word lists for the seven FrequencyWords languages above: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Copyright
 
-© 2024 - 2026, Eugene Hauptmann
+© 2024 - 2027, Eugene Hauptmann
